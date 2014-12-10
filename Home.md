@@ -21,7 +21,7 @@ The extension lets a client and all future viewers of the session between a clie
 6. A Public Key Architecture
 
 ####Introduction
-The goal of the WRS extension is to create audit able resources served over the web. The extension specifies how an HTTP transaction is signed by a server and verified by a client. This form of authentication is different than the form provided [TLS] because it generates proofs that can be evaluated by third parties. The WRS extension therefore requires voluntary participation of servers and a separate publicly known signature key for each server. 
+The goal of the WRS extension is to create audit able resources served over the web. The extension specifies how an HTTP transaction is signed by a server and verified by a client. This form of authentication is different than the form provided [TLS] because it generates proofs that can be evaluated by third parties. The WRS extension therefore requires voluntary participation of servers and a separate publicly known signature key for each server.
 
 The extension uses digital signatures to assert the integrity and authenticity of a resource served to a potentially untrustworthy client. Claims of resources providing inaccurate data can be provably shown to be false. A signature generated over the resource behind a URL, creates a responsible party for that resource. If that resource were to ever be subtly changed or removed previously signed sessions could be used by a third party to prove that the resource changed. 
 
@@ -58,6 +58,9 @@ The servers response to that `GET` is the canonical one. This is a response cont
 Once the WRS enabled server processes the Request-URI then the server will proceed with signing the transaction only if processing the URI did not produce an error. The signature algorithm requires that the entire request and response be in memory and available before it can be completed. 
 
 The goal of using a single transaction is to produce a bundle of data from both the client's request and the server's response for the server to sign. This is done to ensure that the signature is tied to a particular URI accessed in the clients parameterized way. The servers response is randomized to prevent an attacker from deterministically controlling the input to the signature.
+
+An overview of the transaction is shown in figure 1.
+![Httpv Convo](http://i.imgur.com/MZMfBPq.png)
 
 #####The HTTPV Request
 The only difference between a httpv and an http request is the addition of one header. This header is `Httpv-Ver: 0.1` and it should be included as the last header of the request. All other attributes are kept standard. A strict HTTPV server MUST respond with a `700 Bad Protocol` if that header is not present.

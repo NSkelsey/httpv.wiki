@@ -60,7 +60,7 @@ Once the WRS enabled server processes the Request-URI then the server will proce
 The goal of using a single transaction is to produce a bundle of data from both the client's request and the server's response for the server to sign. This is done to ensure that the signature is tied to a particular URI accessed in the clients parameterized way. The servers response is randomized to prevent an attacker from deterministically controlling the input to the signature.
 
 An overview of the transaction is shown in figure 1.
-![Httpv Convo](http://i.imgur.com/MZMfBPq.png)
+![Httpv Convo](http://i.imgur.com/9dCCh7Y.png)
 
 #####The HTTPV Request
 The only difference between a httpv and an http request is the addition of one header. This header is `Httpv-Ver: 0.1` and it should be included as the last header of the request. All other attributes are kept standard. A strict HTTPV server MUST respond with a `700 Bad Protocol` if that header is not present.

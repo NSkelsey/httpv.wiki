@@ -48,7 +48,7 @@ http://ahimsa.io:1070/api
 
 https://ahimsa.io:1075/api
 ```
-The server will still sign the http transaction, but most HTTP implementation will not record the entire transaction and thus the signature cannot be verified.
+The server will still sign the http transaction, but HTTP implementations will not record the entire transaction and thus the signature cannot be verified.
 
 ###The HTTP Transaction
 This extension generates verifiable endpoints for transactions that only have one request and one response. The request to the server MUST be a `GET` with an empty body. Supporting `POST` requests may be useful in the future but it is unsupported as of now.

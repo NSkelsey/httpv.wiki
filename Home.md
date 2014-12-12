@@ -142,16 +142,16 @@ Consider a proactive implementation of WRS that commits the hash of every bundle
 
 The WRS extension is intended for verification of URI based resources served over http. It is by definition slower and more cumbersome than plain http. However, there are compelling use cases that have motivated this work. When an effective and distributed PKI is implemented I hypothesize that protocols such as this one will come in to common use.
 
-[Introduction]:#Introduction
-[URI Schemes]:#URI-Schemes
-[The HTTP Transaction]:#The-HTTP-Transaction
-[The HTTPV Request]:#The-HTTP-Request
-[The HTTPV Response]:#The-HTTP-Response
-[The Transaction Bundle]:#The-Transaction-Bundle
-[The Signature Algorithm]:#The-Signature-Algorithm
-[Limitations]:#Limitations
-[Conclusion]:#Conclusion
-[Digital Commitments]:#Digital-Commitments
+[Introduction]:#introduction
+[URI Schemes]:#uri-schemes
+[The HTTP Transaction]:#the-http-transaction
+[The HTTPV Request]:#the-httpv-request
+[The HTTPV Response]:#the-httpv-response
+[The Transaction Bundle]:#the-transaction-bundle
+[The Signature Algorithm]:#the-signature-algorithm
+[Limitations]:#limitations
+[Conclusion]:#conclusion
+[Digital Commitments]:#digital-commitments
 
 [TLS]:http://tools.ietf.org/html/rfc5246
 [rfc5208]:http://tools.ietf.org/html/rfc5280

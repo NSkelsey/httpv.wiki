@@ -21,14 +21,14 @@ The extension lets a client and all future viewers of the session between a clie
 7. [Conclusion]
 
 ###Introduction
-The goal of the WRS extension is to create audit able resources served over the web. The extension specifies how an HTTP transaction is signed by a server and verified by a client. This form of authentication is different than the form provided [TLS] because it generates proofs that can be evaluated by third parties. The WRS extension therefore requires voluntary participation of servers and a separate publicly known signing key for each server.
+The goal of the WRS extension is to create auditable resources served over the web. The extension specifies how an HTTP transaction is signed by a server and verified by a client. This form of authentication is different than the form provided by [TLS] because it generates proofs that can be evaluated by third parties. The WRS extension therefore requires voluntary participation of servers and a separate publicly known signing key for each server.
 
-The extension uses digital signatures to assert the integrity and authenticity of a resource served to a potentially untrustworthy client. Claims of resources providing inaccurate data can provably shown to be false. A signature generated over the resource behind a URL, creates a responsible party for that resource. If that resource were to ever be subtly changed or removed, stored sessions could be used by a third party to prove that the resource changed. 
+The extension uses digital signatures to assert the integrity and authenticity of a resource served to a potentially untrustworthy client. Claims of servers providing inaccurate data can provably shown to be false using this scheme. A signature generated over the resource behind a URL, creates a responsible party for that resource. If that resource were to ever be subtly changed or removed, stored sessions could be used by an auditor to prove that the resource changed. 
 
 
 At its core, WRS is an extension to HTTP that works by manipulating headers. These headers along with the contents of an HTTP request-response pair forms the content of what a server will sign. This signature along with the entire transaction can then be stored for safe keeping and re-verified by a client or a third party as needed. The exact format of the content that is signed is specified in Section 3.3. 
 
-This extension requires a Public Key Infrastructure (PKI), but is too complicated to try and develop a PKI to distribute server keys in this document. The problem of distributing these signature keys will be as a problem for the reader to ponder. However, given recent develops in distributed databases it may be possible to avoid the certificate authority system specified in [rfc5208]. This is discussed briefly in Section 6.
+This extension requires a Public Key Infrastructure (PKI). It is too complicated to try and develop a PKI to distribute server keys in this document. The problem of distributing these signature keys will be as a problem for the reader to ponder. However, given recent develops in distributed databases it may be possible to avoid the certificate authority system specified in [rfc5208]. This is discussed briefly in Section 6.
 
 ###URI Schemes
 In order to preserve compatibility with http and promote the extensions use I am claiming (in an unofficial way of course) the URI Schemes `httpv` and `httpsv` to indicate a WRS extended resource served either by HTTP or HTTPS. WRS is backwards compatible with HTTP 1.1 meaning any server hosting httpv is implicitly hosting resources over http. However, implementations can optionally enforce strict compliance with WRS 0.1 and drop http support. 
@@ -126,11 +126,11 @@ Verification is then:
 The signature is encoded and decoded from the response according to the Distinguished Encoding Rules (DER). This is a standardized format. More details live [here](https://en.wikipedia.org/wiki/X.690).
 
 ### Limitations
-The current implementation of WRS has several limitations: it is slower than http, no method of distributing public keys was suggested or implemented, and signature expiry is not addressed by the protocol in any meaningful way.
+The current implementation of WRS has several limitations: it is slower than http, no method of distributing public keys was suggested or implemented, and certificate expiration is not addressed by the protocol in any meaningful way.
 
 If an httpv server is acting as a proxy for an upstream server than it will be measurably slower than a standard reverse proxy server. The entire round trip to the upstream server must be completed before any data can be written to the client, because the httpv proxy server must sign the upstream's response before forwarding it on to the client. While this is a potential bottleneck for high load servers, httpv servers should not be used in the same way http servers are used. 
 
-Since every httpv session requires a key pair for the client to verify the servers response, the extension without a key distribution mechanism is effectively useless. The kind of PKI that is required could function similarly to the CA system used for https. However, due to the extensive problems with trusted third parties being untrustworthy hopefully another approach will emerge.
+Since every httpv session requires a key pair for the client to verify the servers response, the extension without a key distribution mechanism is practically useless. The kind of PKI that is required could function similarly to the CA system used for https. However, due to the extensive problems with trusted third parties hopefully another approach will emerge.
 
 ##Digital Commitments
 

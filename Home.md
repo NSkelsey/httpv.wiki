@@ -1,4 +1,4 @@
-#HTTPV and the Web Resource Signature (WRS) Extension
+#HTTPV: The Web Resource Signature (WRS) Extension
 
 ###Status of This Project
 This specification along with the attached implementation was written to satisfy the final project requirements for CS6161 Analysis of Algorithms, a course taught by Gabe Robins at the University of Virginia. The current implementation is experimental in nature and should be treated as such. The project is now dormant, if you have anything to say feel free to email me at nskelsey at gmail or open an issue on Github.
